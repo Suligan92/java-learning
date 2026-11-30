@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 
 public class TaskManager {
 
@@ -43,25 +44,52 @@ public class TaskManager {
         return null;
     }
 
+//    public Task getById(int id) {
+//        Task task = findById(id);
+//        if (task == null) {
+//            throw new TaskNotFoundException(id);
+//        }
+//        return task;
+//    }
+
     public Task getById(int id) {
-        Task task = findById(id);
-        if (task == null) {
-            throw new TaskNotFoundException(id);
-        }
-        return task;
+        return findOptionalById(id)
+                .orElseThrow(() -> new TaskNotFoundException(id));
     }
 
+//    public boolean markDone(int id) {
+//        Task task = findById(id);
+//        if (task == null) {
+//            return false;
+//        }
+//        task.markDone();
+//        return true;
+//    }
+
+//    public boolean markDone(int id) {
+//        return findOptionalById(id).map(task -> {
+//            task.markDone();
+//            return true;
+//        }).orElse(false);
+//    }
+
     public boolean markDone(int id) {
-        Task task = findById(id);
-        if (task == null) {
-            return false;
+        Optional<Task> task = findOptionalById(id);
+        if (task.isPresent()) {
+            task.get().markDone();
+            return true;
         }
-        task.markDone();
-        return true;
+        return false;
+    }
+
+    public Optional<Task> findOptionalById(int id) {
+        return tasks.stream()
+                .filter(t -> t.getId() == id)
+                .findFirst();
     }
 
     public boolean remove(int id) {
-       return tasks.removeIf(task -> task.getId() == id);
+        return tasks.removeIf(task -> task.getId() == id);
     }
 
     public int removeDone() {
@@ -100,9 +128,7 @@ public class TaskManager {
     }
 
     public List<Task> searchByTitle(String text) {
-        return tasks.stream()
-                .filter(t -> t.getTitle().toLowerCase().contains(text.toLowerCase()))
-                .toList();
+        return tasks.stream().filter(t -> t.getTitle().toLowerCase().contains(text.toLowerCase())).toList();
     }
 
 
