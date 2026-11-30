@@ -95,6 +95,16 @@ public class TaskManager {
         }
     }
 
+    public long countUndone() {
+        return tasks.stream().filter(t -> !t.isDone()).count();
+    }
+
+    public List<Task> searchByTitle(String text) {
+        return tasks.stream()
+                .filter(t -> t.getTitle().toLowerCase().contains(text.toLowerCase()))
+                .toList();
+    }
+
 
 
 }

@@ -20,6 +20,8 @@ public class TaskApp {
             System.out.println("8. Sterge sarcinile terminate");
             System.out.println("9. Salveaza in fisier");
             System.out.println("10. Incarca din fisier");
+            System.out.println("11. Numar nefacute");
+            System.out.println("12. Cauta dupa titlu");
             System.out.println("0. Iesire");
             System.out.println("Alege: ");
 
@@ -96,6 +98,16 @@ public class TaskApp {
                         System.out.println("Incarcat din tasks.txt");
                     } catch (IOException e) {
                         System.out.println("Eroare la incarcare: " + e.getMessage());
+                    }
+                }
+                case "11" -> {
+                    System.out.println("Nefacute:" + manager.countUndone());
+                }
+                case "12" -> {
+                    System.out.println("Text cautat: ");
+                    String text = scanner.nextLine();
+                    for (Task t : manager.searchByTitle(text)) {
+                        System.out.println(t);
                     }
                 }
                 case "0" -> {

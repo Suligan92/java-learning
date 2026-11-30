@@ -1,2 +1,1 @@
-1;false;Tema
-2;true;Antrenament
+1;false;Frizerie
