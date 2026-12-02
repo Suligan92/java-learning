@@ -21,6 +21,8 @@ marca ca terminate, șterge, căuta și sorta sarcini, iar lista se poate salva
 2. Deschide proiectul în IntelliJ IDEA.
 3. Rulează clasa `TaskApp` din `src/main/java/org/example/tasks`.
 4. Alege opțiunile din meniu tastând numărul și Enter.
+5. Alternativ, construiește cu `mvn package` și rulează:
+      `java -cp target/java-learning-1.0-SNAPSHOT.jar org.example.tasks.TaskApp`
 
 ## Meniu
 | Opțiune | Acțiune |
