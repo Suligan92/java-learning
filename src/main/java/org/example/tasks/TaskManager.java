@@ -44,34 +44,10 @@ public class TaskManager {
         return null;
     }
 
-//    public Task getById(int id) {
-//        Task task = findById(id);
-//        if (task == null) {
-//            throw new TaskNotFoundException(id);
-//        }
-//        return task;
-//    }
-
     public Task getById(int id) {
         return findOptionalById(id)
                 .orElseThrow(() -> new TaskNotFoundException(id));
     }
-
-//    public boolean markDone(int id) {
-//        Task task = findById(id);
-//        if (task == null) {
-//            return false;
-//        }
-//        task.markDone();
-//        return true;
-//    }
-
-//    public boolean markDone(int id) {
-//        return findOptionalById(id).map(task -> {
-//            task.markDone();
-//            return true;
-//        }).orElse(false);
-//    }
 
     public boolean markDone(int id) {
         Optional<Task> task = findOptionalById(id);
@@ -109,8 +85,18 @@ public class TaskManager {
     public void loadFromFile(Path path) throws IOException {
         tasks.clear();
         for (String line : Files.readAllLines(path)) {
-            String[] parts = line.split(";");
-            int id = Integer.parseInt(parts[0]);
+            String[] parts = line.split(";", 3);
+            if (parts.length < 3) {
+                System.out.println("Invalid line: " + line);
+                continue;
+            }
+            int id;
+            try {
+                id = Integer.parseInt(parts[0]);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid id: " + line);
+                continue;
+            }
             boolean done = Boolean.parseBoolean(parts[1]);
             String title = parts[2];
 
@@ -130,7 +116,6 @@ public class TaskManager {
     public List<Task> searchByTitle(String text) {
         return tasks.stream().filter(t -> t.getTitle().toLowerCase().contains(text.toLowerCase())).toList();
     }
-
 
 
 }
